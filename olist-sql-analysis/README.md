@@ -44,6 +44,10 @@ Brazilian E-Commerce Public Dataset by Olist (9 linked tables, about 100K orders
 - The top three are health_beauty, watches_gifts and bed_bath_table.
 - The top 10 categories together bring in about R$8.5M.
 
+### Q4: Order status breakdown
+- 97.02% of orders (96,478) were delivered. Canceled and unavailable orders together are about 1.2%.
+- Orders still in progress (shipped, invoiced, processing) have no delivery date, so the delivery analysis uses delivered orders only.
+
 ## Data notes
 - The trend analysis covers Jan 2017 to Aug 2018 only. 2016 and Sep-Oct 2018 are incomplete in the dataset, so they were excluded.
 - Revenue figures are product prices in Brazilian reais (R$), excluding freight.
