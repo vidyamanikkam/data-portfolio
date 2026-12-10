@@ -4,7 +4,7 @@
 Does late delivery hurt customer reviews on the Olist marketplace?
 
 ## Dataset
-Brazilian E-Commerce Public Dataset by Olist.
+Brazilian E-Commerce Public Dataset by Olist (9 linked tables, about 100K orders from 2016 to 2018).
 
 ## Tools Used
 - Python
@@ -13,22 +13,37 @@ Brazilian E-Commerce Public Dataset by Olist.
 - SQL
 - Jupyter Notebook
 
-## Q1 – Key Finding
-The Olist marketplace dataset contains:
-- 99,441 orders
-- 99,441 customers
-- 3,095 sellers
-- 32,951 products
-
-This analysis provides an overview of the marketplace size and its operations.
+## Files
+- `olist_analysis.ipynb`: all queries, outputs and notes
 
 ## Progress
-- [x] Loaded 9 tables into SQLite
+- [x] Loaded 9 tables into SQLite and verified row counts
 - [x] Q1: Marketplace size
 - [x] Q2: Monthly orders trend
 - [x] Q3: Top 10 categories by revenue
-- [ ] Q4-Q10: in progress
+- [ ] Q4: Order status breakdown
+- [ ] Q5: Delivery time by state
+- [ ] Q6: Percentage of late orders
+- [ ] Q7: Review score, late vs on-time orders (main finding)
+- [ ] Q8-Q10: Top sellers, payment methods, repeat customers
 
-## Key findings so far
-- Monthly orders grew about 9x from Jan 2017 to early 2018, peaking in Nov 2017 (7,544 orders, likely a Black Friday effect), then flattened at about 6-7K a month. Sep-Oct 2018 and 2016 are incomplete in the data, so I excluded them from the trend.
-- Top categories by revenue are health_beauty, watches_gifts and bed_bath_table. The top 10 categories together account for about R$8.5M.
+## Findings
+
+### Q1: Marketplace size
+- 99,441 orders
+- 99,441 customer IDs (about [96096] unique customers; the data creates a new customer ID for each order)
+- 3,095 sellers
+- 32,951 products
+
+### Q2: Monthly orders trend
+- Monthly orders grew about 9x from Jan 2017 (800) to Jan 2018 (7,269).
+- The peak was Nov 2017 with 7,544 orders, likely a Black Friday effect.
+- After that, orders stayed flat at about 6-7K a month.
+
+### Q3: Top categories by revenue
+- The top three are health_beauty, watches_gifts and bed_bath_table.
+- The top 10 categories together bring in about R$8.5M.
+
+## Data notes
+- The trend analysis covers Jan 2017 to Aug 2018 only. 2016 and Sep-Oct 2018 are incomplete in the dataset, so they were excluded.
+- Revenue figures are product prices in Brazilian reais (R$), excluding freight.
