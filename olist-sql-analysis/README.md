@@ -47,6 +47,10 @@ Brazilian E-Commerce Public Dataset by Olist (9 linked tables, about 100K orders
 ### Q4: Order status breakdown
 - 97.02% of orders (96,478) were delivered. Canceled and unavailable orders together are about 1.2%.
 - Orders still in progress (shipped, invoiced, processing) have no delivery date, so the delivery analysis uses delivered orders only.
+  
+### Q5: Delivery time by state
+- Among delivered orders, the slowest states are RR (29.4 days), AP (27.2) and AM (26.4). All 10 slowest states are in northern and northeastern Brazil, likely because they are far from the main seller hubs.
+- RR, AP and AC have fewer than 100 orders each, so their averages are less reliable. Larger states such as PA (946 orders) and CE (1,279 orders) are also slow, at 21 to 24 days.
 
 ## Data notes
 - The trend analysis covers Jan 2017 to Aug 2018 only. 2016 and Sep-Oct 2018 are incomplete in the dataset, so they were excluded.
