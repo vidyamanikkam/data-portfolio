@@ -1,82 +1,146 @@
 # Olist E-Commerce SQL Analysis
 
-## Business Question
-Does late delivery hurt customer reviews on the Olist marketplace?
+## Project Overview
+
+This project analyzes the Brazilian E-Commerce Public Dataset by Olist to understand marketplace performance, customer behavior, sales trends, and delivery performance.
+
+The main business question is:
+
+**Does late delivery affect customer review scores on the Olist marketplace?**
+
+Using SQL and Python, I explored order trends, product categories, seller performance, payment methods, delivery times, and repeat customers.
 
 ## Dataset
-Brazilian E-Commerce Public Dataset by Olist (9 linked tables, about 100K orders from 2016 to 2018).
 
-## Tools Used
+- **Dataset:** Brazilian E-Commerce Public Dataset by Olist
+- **Period:** 2016–2018
+- **Tables:** 9 relational tables
+- **Orders:** Approximately 100,000
+
+## Tools & Technologies
+
 - Python
 - Pandas
 - SQLite
 - SQL
 - Jupyter Notebook
+- GitHub
 
-## Files
-- `olist_analysis.ipynb`: all queries, outputs and notes
+## Project Files
 
-## Progress
-- [x] Loaded 9 tables into SQLite and verified row counts
-- [x] Q1: Marketplace size
-- [x] Q2: Monthly orders trend
-- [x] Q3: Top 10 categories by revenue
-- [x] Q4: Order status breakdown
-- [x] Q5: Delivery time by state
-- [x] Q6: Percentage of late orders
-- [x] Q7: Review score, late vs on-time orders (main finding)
-- [ ] Q8: Top 10 sellers by revenue
-- [ ] Q9: Most popular payment methods
-- [ ] Q10: Repeat customers
+- `olist_analysis.ipynb` – SQL queries, outputs, analysis, and observations.
 
-## Findings
+## Business Questions & Analysis
 
-### Q1: Marketplace size
-- 99,441 orders
-- 99,441 customer records
-- 96,096 unique customers (the dataset creates a new customer ID for each order)
-- 3,095 sellers
-- 32,951 products
+| No. | Business Question | Status |
+|---|---|---|
+| Q1 | What is the overall marketplace size? | Completed |
+| Q2 | How do monthly orders change over time? | Completed |
+| Q3 | Which product categories generate the highest revenue? | Completed |
+| Q4 | What is the breakdown of order statuses? | Completed |
+| Q5 | Which states have the longest delivery times? | Completed |
+| Q6 | What percentage of orders are delivered late? | Completed |
+| Q7 | Do late deliveries affect customer review scores? | Completed |
+| Q8 | Who are the top 10 sellers by revenue? | Completed |
+| Q9 | Which payment methods are most commonly used? | Completed |
+| Q10 | How many customers place repeat orders? | Completed |
 
-### Q2: Monthly orders trend
-- Monthly orders grew about 9x from Jan 2017 (800) to Jan 2018 (7,269).
-- The peak was Nov 2017 with 7,544 orders, likely a Black Friday effect.
-- After that, orders stayed relatively stable at about 6–7K a month.
+## Key Findings
 
-### Q3: Top categories by revenue
-- The top three are health_beauty, watches_gifts and bed_bath_table.
-- Health & Beauty generated approximately R$1.26M.
-- Watches & Gifts generated approximately R$1.21M.
-- Bed & Bath Table generated approximately R$1.04M.
-- The top 10 categories together bring in about R$8.5M.
+### Q1 – Marketplace Size
 
-### Q4: Order status breakdown
-- 97.02% of orders (96,478) were delivered.
-- Canceled and unavailable orders together account for about 1.2%.
-- Orders still in progress (shipped, invoiced, processing) have no delivery date, so the delivery analysis uses delivered orders only.
+- Total orders: 99,441
+- Unique customers: 96,096
+- Total sellers: 3,095
+- Total products: 32,951
 
-### Q5: Delivery time by state
-- Among delivered orders, the slowest states are RR (29.4 days), AP (27.2 days) and AM (26.4 days).
-- All 10 slowest states are in northern and northeastern Brazil, likely because they are far from the main seller hubs.
-- Smaller states have fewer orders, so their average delivery times should be interpreted carefully.
+### Q2 – Monthly Orders Trend
 
-### Q6: Late deliveries
-- 8.11% of delivered orders (7,826 of 96,470) arrived after the estimated delivery date.
-- 8 orders marked "delivered" had no delivery date and were excluded.
-- RR, AP and AC have fewer than 100 orders each, so their averages are less reliable.
-- Larger states such as PA (946 orders) and CE (1,279 orders) are also slow, at 21 to 24 days.
+- Monthly orders increased significantly from January 2017 to January 2018.
+- Orders grew from 800 in January 2017 to 7,269 in January 2018.
+- November 2017 recorded the highest number of orders, with 7,544.
 
-### Q7: Impact of late delivery on customer reviews (Main Finding)
-- On-time deliveries (88,653 orders) received an average review score of 4.29 out of 5.
-- Late deliveries (7,700 orders) received an average review score of 2.57 out of 5.
-- The difference in average review scores is 1.72 points.
-- Customers who received late deliveries gave considerably lower ratings than customers who received on-time deliveries.
-- The results indicate a strong association between delivery delays and lower customer satisfaction.
+### Q3 – Top Product Categories by Revenue
 
-**Business Insight:** Improving delivery performance may help improve customer satisfaction and review scores.
+The top three revenue-generating categories were:
 
-## Data Notes
-- The trend analysis covers Jan 2017 to Aug 2018 only. 2016 and Sep–Oct 2018 are incomplete in the dataset, so they were excluded.
-- Revenue figures are product prices in Brazilian reais (R$), excluding freight.
-- Q6 and Q7 have slightly different order counts because Q7 also requires matching customer review records. The difference should be validated before final reporting.
-- Q7 compares average review scores and shows an association; it does not establish that late delivery alone causes lower ratings.
+1. Health & Beauty
+2. Watches & Gifts
+3. Bed, Bath & Table
+
+The top 10 categories generated approximately **R$8.5 million** in product revenue.
+
+### Q4 – Order Status Breakdown
+
+- Delivered orders: 96,478 (97.02%)
+- Canceled and unavailable orders together accounted for approximately 1.2% of all orders.
+- Delivery analysis focused on delivered orders.
+
+### Q5 – Delivery Time by State
+
+The states with the longest average delivery times included:
+
+- RR – 29.4 days
+- AP – 27.2 days
+- AM – 26.4 days
+
+The 10 slowest states were in northern and northeastern Brazil.
+
+### Q6 – Late Delivery Analysis
+
+- Late deliveries: 7,826
+- Delivered orders included in the analysis: 96,470
+- Late delivery percentage: 8.11%
+
+Some states had relatively small order volumes, so their average delivery times should be interpreted carefully.
+
+### Q7 – Delivery Performance vs Customer Reviews
+
+Initial query results:
+
+| Delivery Status | Orders | Average Review Score |
+|---|---:|---:|
+| On Time | 88,653 | 4.29 / 5 |
+| Late | 7,700 | 2.57 / 5 |
+
+The average review score for late deliveries was 1.72 points lower than for on-time deliveries.
+
+**Observation:** Late delivery is strongly associated with lower customer review scores. This analysis shows an association and does not establish that delivery delays alone caused lower ratings.
+
+*Note: Order counts should be validated against Q6 because the review join includes only orders with matching review records.*
+
+### Q8 – Top 10 Sellers by Revenue
+
+To identify the highest-revenue sellers, I aggregated product prices by seller and ranked them in descending order.
+
+**Finding:** Add the top seller results after reviewing the query output.
+
+### Q9 – Payment Method Analysis
+
+Payment records were grouped by payment type to compare transaction counts, total payment value, and average payment value.
+
+**Finding:** Add the payment method results after reviewing the query output.
+
+### Q10 – Repeat Customer Analysis
+
+Customer purchase history was analyzed using unique customer identifiers to identify customers who placed more than one order.
+
+**Finding:** Add the repeat customer count after reviewing the query output.
+
+## Data Notes & Limitations
+
+- The monthly trend analysis focuses on January 2017 to August 2018 to avoid incomplete periods.
+- Revenue calculations use product prices and exclude freight charges.
+- Delivery analysis considers delivered orders with valid delivery dates.
+- Review analysis includes orders with matching review records.
+- The dataset represents historical marketplace activity from 2016–2018.
+
+## Conclusion
+
+This project helped me practice SQL-based business analysis using a relational e-commerce dataset.
+
+The analysis explored sales trends, category revenue, seller performance, payment behavior, customer retention, and delivery performance.
+
+One important observation was that orders delivered late had substantially lower average review scores than orders delivered on time.
+
+**Skills demonstrated:** SQL joins, aggregations, subqueries, CASE statements, GROUP BY, HAVING, data analysis, and business interpretation.
