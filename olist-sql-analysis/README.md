@@ -50,6 +50,10 @@ Brazilian E-Commerce Public Dataset by Olist (9 linked tables, about 100K orders
   
 ### Q5: Delivery time by state
 - Among delivered orders, the slowest states are RR (29.4 days), AP (27.2) and AM (26.4). All 10 slowest states are in northern and northeastern Brazil, likely because they are far from the main seller hubs.
+
+### Q6: Late deliveries
+- 8.11% of delivered orders (7,826 of 96,470) arrived after the estimated delivery date.
+- 8 orders marked "delivered" had no delivery date and were excluded.
 - RR, AP and AC have fewer than 100 orders each, so their averages are less reliable. Larger states such as PA (946 orders) and CE (1,279 orders) are also slow, at 21 to 24 days.
 
 ## Data notes
